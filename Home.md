@@ -44,7 +44,7 @@ Linux 内核的主要目的是抽象出硬件或虚拟硬件，并提供一个�
 ![图片](https://user-images.githubusercontent.com/113374477/229301920-1f8dc351-698c-4698-b69f-9c6e613fc2bf.png)
 
 原理:
-1. GPTtrace使用各种eBPF资源预训练其eBPF程序，与ChatGPT进行多次对话，教其如何编写不同类型的eBPF程序和bpftrace DSLs。
+1. GPTtrace使用各种eBPF资源，与ChatGPT进行多次对话，教其如何编写不同类型的eBPF程序和bpftrace DSLs。
 2. 用户输入他们的请求，GPTtrace调用ChatGPT API来生成一个eBPF程序。然后通过shell或写入文件进行编译和执行生成的程序。
 3. 如果在编译或加载过程中出现错误，则将错误发送回ChatGPT以生成新的eBPF程序或命令。
 
@@ -55,6 +55,12 @@ Linux 内核的主要目的是抽象出硬件或虚拟硬件，并提供一个�
 4. 结合用户反馈来提高生成代码的质量，并改进工具的自然语言处理能力。
 
 ## 可能需要解决的问题
+
 1. 安全性检测
 2. 代码质量评估
 3. 交互界面设计
+
+## 参考
+1. GPTtrace: https://github.com/eunomia-bpf/GPTtrace
+2. bpf-developer-tutorial: https://github.com/eunomia-bpf/bpf-developer-tutorial
+3. eunomia-bpf: https://github.com/eunomia-bpf
