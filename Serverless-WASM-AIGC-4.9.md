@@ -77,3 +77,36 @@ TETRIS系统的设计理念在于通过张量共享和运行时共享的综合�
 
 ![图片](https://user-images.githubusercontent.com/113374477/230735597-7be3f2c2-2582-4d94-9f73-09e16e742ab5.png)
 
+## 一些想法
+
+* 问题：
+
+1. 现有的serverless平台还不支持部署大模型。
+2. INFless: A Native Serverless System for Low-Latency, High-Throughput Inference 文献没有做对异构平台的扩展。如何能更高效的使用GPU。
+3. concurrent execution 的问题在于高并发会引起资源竞争，而 batch 的问题在于需要在队列中等待，引入了额外的延迟。如何能将concurrent execution 与 batch 这两种方法更好的结合起来。
+
+* 观察：
+
+1. 模型推理过程中，参数是只读的，推理的过程可以表示为一个有向无环图。
+2. 存在跨函数的冗余问题。比如：两个不同的业务的 pipeline 中可能使用了同一个模型，基于预训练的模型可能会存在多层冗余。
+3. 大模型推理不可能单独放在一个实例中。
+4. 文献二中提到，在满足SLO的前提下，CPU上的 batch size 不可能很大，往往最多只能到6，而在 GPU 上进行大 batch size 的 inference 能更高效的利用GPU高并发的特性。
+5. 文献二中观察四提到的张量冗余问题同时反映了算子的一致性。
+
+* 设计：
+
+不只是共享参数，同时共享算子。
+
+![图片](https://user-images.githubusercontent.com/113374477/230752430-1b3555b3-92fe-4b12-afb6-31f0be551c70.png)
+
+![图片](https://user-images.githubusercontent.com/113374477/230752437-484a9f10-34f3-48aa-86df-9cdbfd0deecf.png)
+
+
+* 可能的创新点：
+
+1. 一套更全面的profile方法。
+2. 一种全新的计算图分割方法，提供更细粒度的任务调度可能。动态/静态。
+3. 在参数复用的基础上提出算子复用。
+4. 一个基于动态任务划分的适用于异构平台的调度算法。
+5. 先启动，再运算，边运算，边启动 的冷启动解决方案。
+
